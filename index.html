@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>動作改善</title>
+<meta name="theme-color" content="#0ea5a4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="動作改善">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<style>
+:root{--bg:#0f1115;--card:#1a1d24;--line:#2b2f3a;--text:#f2f4f8;--muted:#9aa3b2;--accent:#0ea5a4;--ok:#1db954;--warn:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:16px 14px 40px}
+h1{font-size:24px;margin:4px 0 6px}
+.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.card-head{display:flex;gap:8px;align-items:center}
+.name-input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--accent);background:#0d2b2b;color:var(--text);font-size:18px;font-weight:900}
+h2{font-size:16px;margin:18px 0 8px}
+h2:first-of-type{margin-top:14px}
+label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:10px 0 5px}
+input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#12141a;color:var(--text);font-size:16px;font-family:inherit}
+textarea{line-height:1.6;resize:vertical}
+.row{display:flex;gap:8px}.row>*{min-width:0}
+button{cursor:pointer;font-family:inherit}
+.primary{width:100%;margin-bottom:14px;padding:13px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:17px;font-weight:900}
+.ghost{padding:10px 14px;border-radius:12px;border:1px dashed var(--line);background:transparent;color:var(--text);font-weight:800;font-size:15px}
+.small{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#12141a;color:var(--text);font-weight:800;font-size:14px;white-space:nowrap}
+.del{border:0;background:transparent;font-size:17px;padding:6px;flex:none}
+.entry{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#14171e}
+.entry .date{color:#5eead4;font-weight:900;font-size:14px}
+.entry .text{white-space:pre-wrap;line-height:1.7;margin-top:6px;font-size:15px}
+.entry .ops{display:flex;gap:8px;margin-top:10px}
+.empty{color:var(--muted);font-size:14px;line-height:1.6}
+.media-item{margin-bottom:12px}
+.media-item video,.media-item img{width:100%;max-height:360px;object-fit:contain;background:#000;border-radius:12px;display:block}
+.media-bar{display:flex;gap:8px;align-items:center;margin-top:6px}
+.media-bar input{flex:1}
+.check-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;background:#14171e}
+.check-item input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ok)}
+.check-item .ctext{flex:1;line-height:1.6;font-size:15px;white-space:pre-wrap}
+.check-item.done .ctext{color:var(--muted);text-decoration:line-through}
+.foot{display:flex;gap:8px;margin-top:16px}.foot button{flex:1}
+.note{color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px}
+#storageStatus{color:var(--muted);font-size:13px;line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>動作改善</h1>
+<p class="sub">每台器材一張卡：動作影片、分析結論、修正重點、感受紀錄。練的時候打開看一眼，照著修正重點做。</p>
+<button class="primary" id="addCardBtn" type="button">＋ 新增器材</button>
+<div id="list"></div>
+<div class="foot">
+  <button class="ghost" id="exportBtn" type="button">匯出備份</button>
+  <button class="ghost" id="importBtn" type="button">匯入備份</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+</div>
+<p class="note">資料只存在這台裝置的瀏覽器裡，不會上傳。加入主畫面：iPhone 用 Safari 分享 → 加入主畫面；安卓用 Chrome ⋮ → 加入主畫面。換手機前先匯出備份，再到新手機匯入（匯入會蓋掉現有資料）。</p>
+<p id="storageStatus">媒體儲存：檢查中…</p>
+<script>
+var KEY="form-check-v1";
+var state=load();
+var editingAnalysis=null; /* {cardId, entryId} */
+function uid(){return Date.now()+"-"+Math.random().toString(36).slice(2,9);}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function $(id){return document.getElementById(id);}
+function normalize(s){
+  if(!s||!Array.isArray(s.cards))return{cards:[]};
+  s.cards.forEach(function(c){
+    c.id=c.id||uid();c.name=c.name||"未命名器材";
+    c.media=Array.isArray(c.media)?c.media:[];
+    c.analyses=Array.isArray(c.analyses)?c.analyses:[];
+    c.checklist=Array.isArray(c.checklist)?c.checklist:[];
+    c.feelings=Array.isArray(c.feelings)?c.feelings:[];
+    c.nextShoot=c.nextShoot||"";
+  });
+  return s;
+}
+function load(){try{return normalize(JSON.parse(localStorage.getItem(KEY)));}catch(e){return{cards:[]};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("儲存失敗，空間可能不足，請先匯出備份。");}}
+
+/* ---- IndexedDB 媒體（大容量空間） ---- */
+var idb=null,idbFailed=false;
+function openIdb(cb){
+  if(idb)return cb(idb);
+  if(!window.indexedDB){idbFailed=true;return cb(null);}
+  var req;
+  try{req=indexedDB.open("form-check-media",1);}catch(e){idbFailed=true;return cb(null);}
+  req.onupgradeneeded=function(){req.result.createObjectStore("media");};
+  req.onsuccess=function(){idb=req.result;cb(idb);};
+  req.onerror=function(){idbFailed=true;cb(null);};
+}
+function idbPutCb(id,dataUrl,cb){
+  openIdb(function(db){
+    if(!db)return cb(false);
+    var tx=db.transaction("media","readwrite");
+    tx.objectStore("media").put(dataUrl,id);
+    tx.oncomplete=function(){cb(true);};
+    tx.onerror=function(){cb(false);};
+    tx.onabort=function(){cb(false);};
+  });
+}
+function idbGet(id,cb){
+  openIdb(function(db){
+    if(!db)return cb(null);
+    var r=db.transaction("media").objectStore("media").get(id);
+    r.onsuccess=function(){cb(r.result||null);};
+    r.onerror=function(){cb(null);};
+  });
+}
+function idbDelete(id){
+  openIdb(function(db){if(db)db.transaction("media","readwrite").objectStore("media").delete(id);});
+}
+function mediaCount(){
+  var n=0,seen={};
+  state.cards.forEach(function(c){(c.media||[]).forEach(function(m){if(m&&m.id&&!seen[m.id]){seen[m.id]=1;n++;}});});
+  return n;
+}
+function refreshStorageStatus(){
+  openIdb(function(db){
+    if(!db||idbFailed){
+      $("storageStatus").textContent="媒體儲存：大容量空間開啟失敗，照片影片可能存不進去，請先匯出備份。";
+      return;
+    }
+    $("storageStatus").textContent="媒體儲存：大容量空間已啟用，目前有 "+mediaCount()+" 個照片／影片／錄音。";
+  });
+}
+
+/* ---- 小工具 ---- */
+function el(tag,cls,text){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!=null)e.textContent=text;
+  return e;
+}
+function byDateDesc(a,b){return String(b.date||"").localeCompare(String(a.date||""));}
+
+function render(){
+  var list=$("list");list.innerHTML="";
+  if(!state.cards.length){
+    var empty=el("div","card empty","還沒有器材卡。按上方「＋ 新增器材」，或匯入備份把分析帶進來。");
+    list.appendChild(empty);
+  }
+  state.cards.forEach(function(card){list.appendChild(buildCard(card));});
+  refreshStorageStatus();
+}
+
+function buildCard(card){
+  var box=el("section","card");
+
+  /* 器材名稱（直接改）＋刪除 */
+  var head=el("div","card-head");
+  var nameInput=el("input","name-input");
+  nameInput.value=card.name;
+  nameInput.setAttribute("aria-label","器材名稱");
+  nameInput.addEventListener("change",function(){
+    var v=nameInput.value.trim();
+    if(!v){nameInput.value=card.name;return;}
+    card.name=v;save();
+  });
+  var delCard=el("button","del","🗑");
+  delCard.type="button";delCard.title="刪除這張卡";
+  delCard.onclick=function(){
+    if(!confirm("確定刪除「"+card.name+"」整張卡？影片、分析、修正重點都會一起刪掉，不能復原。"))return;
+    (card.media||[]).forEach(function(m){idbDelete(m.id);});
+    state.cards=state.cards.filter(function(c){return c.id!==card.id;});
+    save();render();
+  };
+  head.appendChild(nameInput);head.appendChild(delCard);
+  box.appendChild(head);
+
+  /* 動作影片／照片 */
+  box.appendChild(el("h2",null,"🎬 動作影片／照片"));
+  if(!card.media.length)box.appendChild(el("div","empty","還沒有影片。拍一組完整動作加進來，之後拍新的可以前後對照。"));
+  card.media.slice().sort(byDateDesc).forEach(function(m){
+    var item=el("div","media-item");
+    var view=document.createElement(m.kind==="video"?"video":"img");
+    if(m.kind==="video"){view.controls=true;view.playsInline=true;view.preload="metadata";}
+    view.alt=card.name+" "+(m.date||"");
+    idbGet(m.id,function(u){
+      if(u)view.src=u;
+      else item.appendChild(el("div","empty","⚠ 這個"+(m.kind==="video"?"影片":"照片")+"讀不到，可能是匯入的備份沒有包到它。"));
+    });
+    item.appendChild(view);
+    var bar=el("div","media-bar");
+    var dateInput=el("input");dateInput.type="date";dateInput.value=m.date||today();
+    dateInput.setAttribute("aria-label","拍攝日期");
+    dateInput.addEventListener("change",function(){m.date=dateInput.value;save();render();});
+    var delM=el("button","small","🗑 刪除");delM.type="button";
+    delM.onclick=function(){
+      if(!confirm("確定刪除這個"+(m.kind==="video"?"影片":"照片")+"？"))return;
+      card.media=card.media.filter(function(x){return x.id!==m.id;});
+      idbDelete(m.id);save();render();
+    };
+    bar.appendChild(dateInput);bar.appendChild(delM);
+    item.appendChild(bar);
+    box.appendChild(item);
+  });
+  var mediaRow=el("div","row");
+  var mediaDate=el("input");mediaDate.type="date";mediaDate.value=today();
+  mediaDate.setAttribute("aria-label","新影片日期");
+  var mediaBtn=el("button","ghost","📎 加影片／照片");mediaBtn.type="button";
+  var mediaFile=el("input");mediaFile.type="file";mediaFile.accept="image/*,video/*";mediaFile.multiple=true;mediaFile.hidden=true;
+  mediaBtn.onclick=function(){mediaFile.click();};
+  mediaFile.addEventListener("change",function(){
+    var files=Array.prototype.slice.call(this.files);
+    this.value="";
+    var dateVal=mediaDate.value||today();
+    var pending=0;
+    files.forEach(function(f){
+      if(f.size>12*1024*1024){alert(f.name+" 超過 12MB，傳給龍騎士壓縮後再加。");return;}
+      pending++;
+      var rd=new FileReader();
+      rd.onload=function(){
+        var id=uid();
+        var kind=f.type.indexOf("video")===0?"video":"image";
+        idbPutCb(id,rd.result,function(ok){
+          if(ok){card.media.push({id:id,kind:kind,date:dateVal});save();}
+          else alert(f.name+" 沒存進去，請再試一次。");
+          if(--pending===0)render();
+        });
+      };
+      rd.onerror=function(){alert(f.name+" 讀取失敗，請再試一次。");if(--pending===0)render();};
+      rd.readAsDataURL(f);
+    });
+  });
+  mediaRow.appendChild(mediaDate);mediaRow.appendChild(mediaBtn);
+  box.appendChild(mediaRow);box.appendChild(mediaFile);
+
+  /* 分析結論 */
+  box.appendChild(el("h2",null,"📋 分析結論"));
+  if(!card.analyses.length)box.appendChild(el("div","empty","還沒有分析。把影片傳給龍騎士，分析結論會寫在這裡，舊的都會留著對照。"));
+  card.analyses.slice().sort(byDateDesc).forEach(function(a){
+    var entry=el("div","entry");
+    var isEditing=editingAnalysis&&editingAnalysis.cardId===card.id&&editingAnalysis.entryId===a.id;
+    if(isEditing){
+      var dIn=el("input");dIn.type="date";dIn.value=a.date||today();
+      var tIn=el("textarea");tIn.rows=5;tIn.value=a.text||"";
+      var ops=el("div","ops");
+      var saveBtn=el("button","small","💾 儲存");saveBtn.type="button";
+      saveBtn.onclick=function(){
+        a.date=dIn.value||today();a.text=tIn.value.trim();
+        editingAnalysis=null;save();render();
+      };
+      var cancelBtn=el("button","small","取消");cancelBtn.type="button";
+      cancelBtn.onclick=function(){editingAnalysis=null;render();};
+      ops.appendChild(saveBtn);ops.appendChild(cancelBtn);
+      entry.appendChild(dIn);entry.appendChild(tIn);entry.appendChild(ops);
+    }else{
+      entry.appendChild(el("div","date",a.date||""));
+      entry.appendChild(el("div","text",a.text||""));
+      var ops2=el("div","ops");
+      var editBtn=el("button","small","✏️ 編輯");editBtn.type="button";
+      editBtn.onclick=function(){editingAnalysis={cardId:card.id,entryId:a.id};render();};
+      var delBtn=el("button","small","🗑 刪除");delBtn.type="button";
+      delBtn.onclick=function(){
+        if(!confirm("確定刪除這筆分析？"))return;
+        card.analyses=card.analyses.filter(function(x){return x.id!==a.id;});
+        save();render();
+      };
+      ops2.appendChild(editBtn);ops2.appendChild(delBtn);
+      entry.appendChild(ops2);
+    }
+    box.appendChild(entry);
+  });
+  var aDate=el("input");aDate.type="date";aDate.value=today();
+  aDate.setAttribute("aria-label","分析日期");
+  var aText=el("textarea");aText.rows=3;aText.placeholder="新的分析結論：做得好的地方、要修正的地方……";
+  var aBtn=el("button","ghost","＋ 新增分析");aBtn.type="button";aBtn.style.width="100%";aBtn.style.marginTop="8px";
+  aBtn.onclick=function(){
+    if(!aText.value.trim()){alert("先寫分析內容");return;}
+    card.analyses.push({id:uid(),date:aDate.value||today(),text:aText.value.trim()});
+    save();render();
+  };
+  box.appendChild(aDate);box.appendChild(aText);box.appendChild(aBtn);
+
+  /* 修正重點清單 */
+  box.appendChild(el("h2",null,"✅ 修正重點"));
+  if(!card.checklist.length)box.appendChild(el("div","empty","還沒有修正重點。"));
+  card.checklist.forEach(function(item){
+    var row=el("div","check-item"+(item.done?" done":""));
+    var cb=el("input");cb.type="checkbox";cb.checked=!!item.done;
+    cb.setAttribute("aria-label","做到了");
+    cb.addEventListener("change",function(){item.done=cb.checked;save();render();});
+    var delC=el("button","del","🗑");delC.type="button";delC.title="刪除這一項";
+    delC.onclick=function(){
+      if(!confirm("確定刪除這一項修正重點？"))return;
+      card.checklist=card.checklist.filter(function(x){return x.id!==item.id;});
+      save();render();
+    };
+    row.appendChild(cb);row.appendChild(el("div","ctext",item.text||""));row.appendChild(delC);
+    box.appendChild(row);
+  });
+  var cRow=el("div","row");
+  var cInput=el("input");cInput.placeholder="新增修正重點，例如：手肘收 45～75 度";
+  cInput.style.flex="2";
+  var cBtn=el("button","ghost","＋ 新增");cBtn.type="button";
+  function addCheck(){
+    if(!cInput.value.trim())return;
+    card.checklist.push({id:uid(),text:cInput.value.trim(),done:false});
+    save();render();
+  }
+  cBtn.onclick=addCheck;
+  cInput.addEventListener("keydown",function(e){if(e.key==="Enter")addCheck();});
+  cRow.appendChild(cInput);cRow.appendChild(cBtn);
+  box.appendChild(cRow);
+
+  /* 感受紀錄 */
+  box.appendChild(el("h2",null,"📝 感受紀錄"));
+  if(!card.feelings.length)box.appendChild(el("div","empty","練完哪裡痠、哪裡會痛，記一筆在這裡，下次分析一起看。"));
+  card.feelings.slice().sort(byDateDesc).forEach(function(fe){
+    var entry=el("div","entry");
+    entry.appendChild(el("div","date",fe.date||""));
+    entry.appendChild(el("div","text",fe.text||""));
+    var ops=el("div","ops");
+    var delBtn=el("button","small","🗑 刪除");delBtn.type="button";
+    delBtn.onclick=function(){
+      if(!confirm("確定刪除這筆感受紀錄？"))return;
+      card.feelings=card.feelings.filter(function(x){return x.id!==fe.id;});
+      save();render();
+    };
+    ops.appendChild(delBtn);
+    entry.appendChild(ops);
+    box.appendChild(entry);
+  });
+  var fDate=el("input");fDate.type="date";fDate.value=today();
+  fDate.setAttribute("aria-label","感受日期");
+  var fText=el("textarea");fText.rows=2;fText.placeholder="今天練完的感受：哪裡痠、哪裡會痛……";
+  var fBtn=el("button","ghost","＋ 新增感受");fBtn.type="button";fBtn.style.width="100%";fBtn.style.marginTop="8px";
+  fBtn.onclick=function(){
+    if(!fText.value.trim()){alert("先寫感受內容");return;}
+    card.feelings.push({id:uid(),date:fDate.value||today(),text:fText.value.trim()});
+    save();render();
+  };
+  box.appendChild(fDate);box.appendChild(fText);box.appendChild(fBtn);
+
+  /* 下次拍攝提醒 */
+  box.appendChild(el("h2",null,"📷 下次拍攝提醒"));
+  var shoot=el("textarea");shoot.rows=2;shoot.value=card.nextShoot||"";
+  shoot.placeholder="例如：側面或斜前方拍，全身跟器材入鏡，一組完整動作。";
+  shoot.addEventListener("change",function(){card.nextShoot=shoot.value.trim();save();});
+  box.appendChild(shoot);
+
+  return box;
+}
+
+$("addCardBtn").onclick=function(){
+  var name=prompt("輸入器材名稱（例如：槓片上斜胸推機）","");
+  if(!name||!name.trim())return;
+  state.cards.push({id:uid(),name:name.trim(),media:[],analyses:[],checklist:[],feelings:[],nextShoot:""});
+  save();render();
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+};
+
+/* ---- 匯出／匯入備份（含媒體本體） ---- */
+$("exportBtn").onclick=function(){
+  var ids=[],seen={};
+  state.cards.forEach(function(c){(c.media||[]).forEach(function(m){if(m&&m.id&&!seen[m.id]){seen[m.id]=1;ids.push(m.id);}});});
+  var mediaData={},missing=0,left=ids.length;
+  function finish(){
+    var out=JSON.parse(JSON.stringify(state));
+    out.mediaData=mediaData;
+    var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="動作改善備份-"+today()+".json";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    if(missing)alert("備份已匯出，但有 "+missing+" 個照片／影片讀不到、沒有包進去。");
+  }
+  if(!left)return finish();
+  ids.forEach(function(id){
+    idbGet(id,function(u){
+      if(u)mediaData[id]=u;else missing++;
+      if(--left===0)finish();
+    });
+  });
+};
+$("importBtn").onclick=function(){$("importFile").click();};
+$("importFile").addEventListener("change",function(){
+  var f=this.files[0];this.value="";
+  if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    var s;
+    try{s=JSON.parse(rd.result);}catch(e){alert("這個檔案不是有效的備份");return;}
+    if(!s||!Array.isArray(s.cards)){alert("這個檔案不是有效的備份");return;}
+    if(!confirm("匯入會蓋掉目前全部資料（器材卡、分析、修正重點、感受、影片），確定匯入？"))return;
+    var mediaData=(s.mediaData&&typeof s.mediaData==="object")?s.mediaData:{};
+    delete s.mediaData;
+    var next=normalize(s);
+    /* 備份裡有引用、但 mediaData 沒包到的媒體，匯入後會讀不到，要數出來提醒 */
+    var referenced={},missing=0;
+    next.cards.forEach(function(c){(c.media||[]).forEach(function(m){if(m&&m.id)referenced[m.id]=1;});});
+    Object.keys(referenced).forEach(function(id){if(!mediaData[id])missing++;});
+    var ids=Object.keys(mediaData),left=ids.length,failed=0;
+    function done(){
+      /* 先把媒體存好才換資料；舊卡的媒體一併清掉，避免留孤兒佔空間 */
+      var keep={};
+      next.cards.forEach(function(c){(c.media||[]).forEach(function(m){if(m&&m.id)keep[m.id]=1;});});
+      state.cards.forEach(function(c){(c.media||[]).forEach(function(m){if(m&&m.id&&!keep[m.id])idbDelete(m.id);});});
+      state=next;editingAnalysis=null;save();render();
+      var notes=[];
+      if(missing)notes.push("有 "+missing+" 個照片／影片備份裡沒有包到，匯入後讀不到");
+      if(failed)notes.push("有 "+failed+" 個照片／影片沒存進去");
+      alert(notes.length?("匯入完成，但"+notes.join("；")+"。"):"匯入完成");
+    }
+    if(!left)return done();
+    ids.forEach(function(id){
+      idbPutCb(id,mediaData[id],function(ok){
+        if(!ok)failed++;
+        if(--left===0)done();
+      });
+    });
+  };
+  rd.onerror=function(){alert("檔案讀取失敗，請再試一次。");};
+  rd.readAsText(f);
+});
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js").then(function(reg){if(reg&&reg.update)reg.update();}).catch(function(){});
+}
+render();
+</script>
+</body>
+</html>
