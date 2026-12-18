@@ -24,7 +24,7 @@ h1{font-size:24px;margin:4px 0 6px}
 h2{font-size:16px;margin:18px 0 8px}
 h2:first-of-type{margin-top:14px}
 label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:10px 0 5px}
-input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#12141a;color:var(--text);font-size:16px;font-family:inherit}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#12141a;color:var(--text);font-size:16px;font-family:inherit}
 textarea{line-height:1.6;resize:vertical}
 .row{display:flex;gap:8px}.row>*{min-width:0}
 button{cursor:pointer;font-family:inherit}
@@ -34,6 +34,7 @@ button{cursor:pointer;font-family:inherit}
 .del{border:0;background:transparent;font-size:17px;padding:6px;flex:none}
 .entry{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#14171e}
 .entry .date{color:#5eead4;font-weight:900;font-size:14px}
+.equip-label{color:#5eead4;font-weight:900;font-size:14px;margin:12px 0 6px}
 .entry .text{white-space:pre-wrap;line-height:1.7;margin-top:6px;font-size:15px}
 .entry .ops{display:flex;gap:8px;margin-top:10px}
 .empty{color:var(--muted);font-size:14px;line-height:1.6}
@@ -181,7 +182,7 @@ function buildCard(card){
   ["肩",["槓片肩推機","單手纜繩側平舉","纜繩直立提拉","Cable纜繩面拉","反向飛鳥"]],
   ["手臂",["牧師椅二頭彎舉機","纜繩繩索二頭彎舉","纜繩過頭三頭伸展","器械三頭下壓"]],
   ["腹",["坐姿捲腹機","懸吊抬腿"]]];
-  var equipLabel=el("div","date","器材（依影片判斷，圈選確認）");
+  var equipLabel=el("div","equip-label","器材（依影片判斷，圈選確認）");
   var equipSelect=el("select");equipSelect.setAttribute("aria-label","器材選項");
   var emptyOpt=el("option",null,"（未確認器材）");emptyOpt.value="";equipSelect.appendChild(emptyOpt);
   var known={};
@@ -190,7 +191,7 @@ function buildCard(card){
     g[1].forEach(function(nm){known[nm]=true;var o=el("option",null,nm);o.value=nm;og.appendChild(o);});
     equipSelect.appendChild(og);
   });
-  var curEquip=card.equipment||(known[card.name]?card.name:"");
+  var curEquip=(typeof card.equipment==="string")?card.equipment:(known[card.name]?card.name:"");
   if(curEquip&&!known[curEquip]){var xo=el("option",null,curEquip);xo.value=curEquip;equipSelect.appendChild(xo);}
   equipSelect.value=curEquip;
   equipSelect.addEventListener("change",function(){card.equipment=equipSelect.value;save();});
