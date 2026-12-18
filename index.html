@@ -240,19 +240,20 @@ function buildCard(card){
     var isEditing=editingAnalysis&&editingAnalysis.cardId===card.id&&editingAnalysis.entryId===a.id;
     if(isEditing){
       var dIn=el("input");dIn.type="date";dIn.value=a.date||today();
+      var wIn=el("input");wIn.type="text";wIn.value=a.weight||"";wIn.placeholder="重量（例如 45+25 磅）";
       var tIn=el("textarea");tIn.rows=5;tIn.value=a.text||"";
       var ops=el("div","ops");
       var saveBtn=el("button","small","💾 儲存");saveBtn.type="button";
       saveBtn.onclick=function(){
-        a.date=dIn.value||today();a.text=tIn.value.trim();
+        a.date=dIn.value||today();a.weight=wIn.value.trim();a.text=tIn.value.trim();
         editingAnalysis=null;save();render();
       };
       var cancelBtn=el("button","small","取消");cancelBtn.type="button";
       cancelBtn.onclick=function(){editingAnalysis=null;render();};
       ops.appendChild(saveBtn);ops.appendChild(cancelBtn);
-      entry.appendChild(dIn);entry.appendChild(tIn);entry.appendChild(ops);
+      entry.appendChild(dIn);entry.appendChild(wIn);entry.appendChild(tIn);entry.appendChild(ops);
     }else{
-      entry.appendChild(el("div","date",a.date||""));
+      entry.appendChild(el("div","date",(a.date||"")+(a.weight?"　重量："+a.weight:"")));
       entry.appendChild(el("div","text",a.text||""));
       var ops2=el("div","ops");
       var editBtn=el("button","small","✏️ 編輯");editBtn.type="button";
@@ -270,14 +271,15 @@ function buildCard(card){
   });
   var aDate=el("input");aDate.type="date";aDate.value=today();
   aDate.setAttribute("aria-label","分析日期");
+  var aWeight=el("input");aWeight.type="text";aWeight.placeholder="重量（例如 45+25 磅）";aWeight.setAttribute("aria-label","重量");
   var aText=el("textarea");aText.rows=3;aText.placeholder="新的分析結論：做得好的地方、要修正的地方……";
   var aBtn=el("button","ghost","＋ 新增分析");aBtn.type="button";aBtn.style.width="100%";aBtn.style.marginTop="8px";
   aBtn.onclick=function(){
     if(!aText.value.trim()){alert("先寫分析內容");return;}
-    card.analyses.push({id:uid(),date:aDate.value||today(),text:aText.value.trim()});
+    card.analyses.push({id:uid(),date:aDate.value||today(),weight:aWeight.value.trim(),text:aText.value.trim()});
     save();render();
   };
-  box.appendChild(aDate);box.appendChild(aText);box.appendChild(aBtn);
+  box.appendChild(aDate);box.appendChild(aWeight);box.appendChild(aText);box.appendChild(aBtn);
 
   /* 修正重點清單 */
   box.appendChild(el("h2",null,"✅ 修正重點"));
