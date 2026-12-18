@@ -174,6 +174,28 @@ function buildCard(card){
   head.appendChild(nameInput);head.appendChild(delCard);
   box.appendChild(head);
 
+  /* 器材選項（依影片判斷後圈選確認） */
+  var EQUIP_GROUPS=[["胸",["槓片上斜胸推機","槓片水平胸推機","槓片胸推機","蝴蝶機夾胸","跪姿雙手纜繩夾胸","雙槓撐體"]],
+  ["背",["寬握滑輪下拉","槓片式坐姿划船","坐姿窄握纜繩划船","坐姿寬握纜繩划船","纜繩直臂下拉"]],
+  ["腿",["45度斜板腿推機","哈克深蹲機","腿推機","坐姿腿後勾","坐姿腿伸展機","髖外展機","髖內收機","槓片式臀推機","站姿提踵機","坐姿提踵機"]],
+  ["肩",["槓片肩推機","單手纜繩側平舉","纜繩直立提拉","Cable纜繩面拉","反向飛鳥"]],
+  ["手臂",["牧師椅二頭彎舉機","纜繩繩索二頭彎舉","纜繩過頭三頭伸展","器械三頭下壓"]],
+  ["腹",["坐姿捲腹機","懸吊抬腿"]]];
+  var equipLabel=el("div","date","器材（依影片判斷，圈選確認）");
+  var equipSelect=el("select");equipSelect.setAttribute("aria-label","器材選項");
+  var emptyOpt=el("option",null,"（未確認器材）");emptyOpt.value="";equipSelect.appendChild(emptyOpt);
+  var known={};
+  EQUIP_GROUPS.forEach(function(g){
+    var og=document.createElement("optgroup");og.label=g[0];
+    g[1].forEach(function(nm){known[nm]=true;var o=el("option",null,nm);o.value=nm;og.appendChild(o);});
+    equipSelect.appendChild(og);
+  });
+  var curEquip=card.equipment||(known[card.name]?card.name:"");
+  if(curEquip&&!known[curEquip]){var xo=el("option",null,curEquip);xo.value=curEquip;equipSelect.appendChild(xo);}
+  equipSelect.value=curEquip;
+  equipSelect.addEventListener("change",function(){card.equipment=equipSelect.value;save();});
+  box.appendChild(equipLabel);box.appendChild(equipSelect);
+
   /* 動作影片／照片 */
   box.appendChild(el("h2",null,"🎬 動作影片／照片"));
   if(!card.media.length)box.appendChild(el("div","empty","還沒有影片。拍一組完整動作加進來，之後拍新的可以前後對照。"));
